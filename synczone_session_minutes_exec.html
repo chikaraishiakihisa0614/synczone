@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncZone CORE — Session 1 議事録</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Arial', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: #f8f9fa;
+    color: #202124;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .topbar {
+    height: 48px;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    color: #1A5F6A;
+    font-weight: 700;
+  }
+  .topbar-divider { color: #dadce0; }
+  .topbar-docname { font-size: 13px; color: #5f6368; }
+  .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .topbar-btn {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid #dadce0;
+    background: white;
+    color: #3c4043;
+    cursor: pointer;
+  }
+  .topbar-btn-teal { background: #1A5F6A; color: white; border-color: #1A5F6A; }
+  .lock-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #5f6368;
+    background: #f1f3f4;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  .tabs-bar {
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px;
+  }
+  .tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    color: #5f6368;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .tab.active { color: #1A5F6A; border-bottom-color: #1A5F6A; font-weight: 500; }
+
+  .canvas {
+    max-width: 816px;
+    margin: 28px auto 80px;
+    background: white;
+    padding: 64px 80px 80px;
+    box-shadow: 0 1px 3px rgba(60,64,67,0.12), 0 1px 2px rgba(60,64,67,0.08);
+  }
+
+  .doc-title { font-size: 26px; font-weight: 400; color: #202124; margin-bottom: 4px; }
+  .doc-subtitle { font-size: 15px; color: #5f6368; margin-bottom: 20px; }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 11.5px;
+    color: #9aa0a6;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1f3f4;
+  }
+
+  .info-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 20px; border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; }
+  .info-table td { padding: 8px 14px; border-bottom: 1px solid #e8eaed; vertical-align: top; }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table td:first-child { width: 130px; font-weight: 600; color: #5f6368; background: #f8f9fa; border-right: 1px solid #e0e0e0; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 500; margin: 1px 2px; }
+  .chip-teal { background: #e0f5f5; color: #1A5F6A; }
+  .chip-yellow { background: #fef9c3; color: #854d0e; }
+  .chip-gray { background: #f1f3f4; color: #5f6368; }
+
+  .lock-note {
+    background: #fff8e1;
+    border-left: 3px solid #f5c842;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #5f3d00;
+    margin-bottom: 28px;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.55;
+  }
+
+  h2 { font-size: 15px; font-weight: 600; color: #202124; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid #e8eaed; }
+  h3 { font-size: 13.5px; font-weight: 600; color: #1A5F6A; margin: 18px 0 7px; }
+  p { font-size: 13.5px; color: #3c4043; margin-bottom: 10px; line-height: 1.75; }
+
+  ul.doc-list { padding-left: 0; list-style: none; margin-bottom: 12px; }
+  ul.doc-list li {
+    font-size: 13.5px;
+    color: #3c4043;
+    padding: 4px 0 4px 20px;
+    position: relative;
+    line-height: 1.65;
+  }
+  ul.doc-list li::before { content: '•'; position: absolute; left: 6px; color: #9aa0a6; }
+
+  .callout-teal { background: #e8f7f7; border-left: 3px solid #3DB8B8; padding: 10px 14px; font-size: 13px; color: #1A5F6A; margin: 12px 0; border-radius: 0 4px 4px 0; line-height: 1.65; }
+  .callout-gray { background: #f8f9fa; border-left: 3px solid #dadce0; padding: 10px 14px; font-size: 13px; color: #5f6368; margin: 12px 0; border-radius: 0 4px 4px 0; font-style: italic; line-height: 1.65; }
+  .callout-yellow { background: #fffde7; border-left: 3px solid #f5c842; padding: 10px 14px; font-size: 13px; color: #5f3d00; margin: 12px 0; border-radius: 0 4px 4px 0; line-height: 1.65; }
+
+  .quote-block { border-left: 3px solid #1A5F6A; margin: 14px 0; padding: 8px 16px; background: #f0faf9; border-radius: 0 4px 4px 0; }
+  .quote-block p { font-size: 14px; font-style: italic; color: #1A5F6A; margin-bottom: 4px; }
+  .quote-source { font-size: 11.5px; color: #9aa0a6; font-style: normal !important; }
+
+  hr.doc-divider { border: none; border-top: 1px solid #e8eaed; margin: 26px 0; }
+
+  .next-box { background: #f0faf9; border: 1px solid rgba(61,184,184,0.3); border-radius: 6px; padding: 14px 18px; margin-top: 28px; }
+  .next-box-title { font-size: 13px; font-weight: 600; color: #1A5F6A; margin-bottom: 10px; }
+  .next-action { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #3c4043; line-height: 1.6; }
+  .next-action-num {
+    width: 20px; height: 20px;
+    background: #1A5F6A; color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .doc-footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #e8eaed; font-size: 11px; color: #9aa0a6; line-height: 1.8; }
+  .kw { background: #fff9c4; border-radius: 2px; padding: 0 2px; font-weight: 500; color: #5f3d00; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">🌿 SyncZone CORE</div>
+  <div class="topbar-divider">|</div>
+  <div class="topbar-docname">Session 1 議事録 — 鈴木健一様</div>
+  <div class="topbar-actions">
+    <div class="lock-badge">🔒 本人・担当コーチ・運営のみ</div>
+    <button class="topbar-btn topbar-btn-teal">↓ ダウンロード</button>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab active">Session 1（初回）</div>
+  <div class="tab">Session 2</div>
+  <div class="tab">Session 3</div>
+</div>
+
+<div class="canvas">
+  <div class="doc-title">SyncZone CORE セッション議事録</div>
+  <div class="doc-subtitle">Session 1（初回）— 「橋渡し役」の孤独と、自分のリーダーシップを問い直す旅</div>
+
+  <div class="meta-bar">
+    <span>📅 2026年10月3日（金）</span>
+    <span>⏱ 60分</span>
+    <span>👤 鈴木健一様 × 田中コーチ</span>
+    <span>📍 オンライン（Zoom）/ ヨガセッション後</span>
+  </div>
+
+  <table class="info-table">
+    <tr><td>クライアント</td><td>鈴木健一 様（取締役 営業本部長）</td></tr>
+    <tr><td>担当コーチ</td><td>田中コーチ</td></tr>
+    <tr><td>セッション</td><td>Session 1（初回）/ 全3回 プログラム</td></tr>
+    <tr><td>繰り返したワード</td><td>
+      <span class="chip chip-teal">橋渡し ×5</span>
+      <span class="chip chip-teal">伝わらない ×4</span>
+      <span class="chip chip-yellow">本当は ×4</span>
+      <span class="chip chip-gray">チームのために ×3</span>
+      <span class="chip chip-gray">我慢 ×2</span>
+    </td></tr>
+    <tr><td>印象に残った言葉</td><td style="font-style:italic; color:#1A5F6A; font-size:13px">「社長にも言えない、部下にも言えない——自分の意見って、どこに行けばいいんだろうと思っていた。」</td></tr>
+  </table>
+
+  <div class="lock-note">
+    🔒 このドキュメントは <strong>鈴木健一様・田中コーチ・SyncZone運営</strong> のみ閲覧できます。社内・社外を問わず、第三者（社長を含む）への開示はありません。
+  </div>
+
+  <h2>今回のテーマ</h2>
+
+  <p>初回セッションは、ヨガセッション直後の「ととのった」状態でスタートしました。鈴木様は最初「話せることがあるかな」と笑っていましたが、会話が始まるとすぐに言葉があふれてきました。繰り返し登場した言葉は <span class="kw">「橋渡し」</span> でした。社長と現場の間に立ち、両方の言葉を翻訳し続ける日々の中で、自分自身の声がどこかに置き去りになっている——そんな感覚が、少しずつ言語化されていきました。</p>
+
+  <p>テーマとして浮かび上がったのは、<strong>「チームのためのリーダー」と「自分自身のリーダー」の間にある、見えない距離</strong>でした。鈴木様は「自分がどうしたいか」より「チームがどう動くか」を先に考える習慣が身についていて、その習慣がいつの間にか「自分の意見を持てない自分」への不安につながっていると気づきました。</p>
+
+  <div class="callout-teal">
+    「ヨガの後だからかな、いつもより素直に話せている気がする。普段は会議室に入った瞬間から"取締役モード"になるから。」
+  </div>
+
+  <hr class="doc-divider">
+
+  <h2>橋渡し役の孤独 ——なぜ今、ここに来たか</h2>
+
+  <h3>参加動機</h3>
+  <p>鈴木様は取締役就任3年目。営業本部を束ねながら、経営会議では社長の意思を現場に伝え、現場の声を社長に届ける役割を担ってきました。「橋渡しが自分の価値だと思っていた。でも最近、橋渡しだけしている自分に、違和感を感じるようになってきた」と話していました。</p>
+
+  <p>きっかけは半年前の経営合宿だったといいます。「社長がビジョンを語っている横で、自分は『どうやって落とし込むか』ばかり考えていた。ふと、『俺はこのビジョンについて、どう思っているんだろう』って思ったら、答えが出てこなかった。」</p>
+
+  <div class="callout-gray">
+    「社長に『どう思う？』と聞かれると、『チームは〜』と答えてしまう。自分がどう思うか、を聞かれているのに。」
+  </div>
+
+  <h3>セッション前のコンディション</h3>
+  <p>事前アンケートでは、仕事の充実感「6/10」、メンタル「6/10」、身体「7/10」。ヨガ後のコンディションスコアは「8/10」に上昇。「ヨガ終わった後は頭が静かになる。いつもの"次のアクション"を考える癖が止まる」とコメント。しんどさスコアは「4/10」——しんどいというより、「何かが消耗している感覚」という補足がありました。</p>
+
+  <hr class="doc-divider">
+
+  <h2>セッションの流れと主な会話</h2>
+
+  <h3>① チェックイン（〜10分）</h3>
+  <p>「ヨガ、どうでしたか？」というコーチの問いに、鈴木様は「最初の10分は仕事のことを考えていたけど、後半は何も考えていなかった。あんな経験、久しぶりだった」と答えました。「何も考えていない状態って、どんな感じでしたか？」と聞くと、少し間を置いて「……軽かった。頭が、じゃなくて、なんか全部が」と答えました。この「軽さ」が、セッション全体を通じたキーワードになっていきます。</p>
+
+  <h3>② 参加動機・現状（10〜25分）</h3>
+  <p>橋渡し役としての充実感と疲弊感が同時に語られました。「チームが動いたとき、成果が出たときは本当に嬉しい。でも振り返ると、自分の判断で動いたというより、うまく調整した結果なんですよね」という発言が印象的でした。</p>
+
+  <p>田中コーチの「調整と判断、どう違うと思いますか？」という問いに対して、鈴木様は「調整は、みんなが納得できる答えを探すこと。判断は、自分が正しいと思う方向を選ぶこと。……最近、判断をしていない気がする」と答えました。</p>
+
+  <h3>③ 「本当は」の掘り下げ（25〜45分）</h3>
+  <p>セッションの転換点は、「本当は」という言葉が4回繰り返されたことでした。「本当はこの戦略に違和感がある」「本当はもっと現場に近い仕事がしたい」「本当はチームにもっと正直に話したい」「本当は社長に言いたいことがある」——それぞれに少しずつ文脈が違いましたが、共通しているのは「言えていない」という感覚でした。</p>
+
+  <p>「なぜ言えないと思いますか？」という問いに、鈴木様はしばらく沈黙したあと、「……壊したくないから、かな。関係とか、空気とか。でも正直に言うと、怖いというより、言う場所がないんですよね。社長にも言えない、部下にも言えない。」と話しました。</p>
+
+  <div class="quote-block">
+    <p>「社長にも言えない、部下にも言えない——自分の意見って、どこに行けばいいんだろうと思っていた。」</p>
+    <div class="quote-source">— 鈴木健一様（Session 1, 38分頃）</div>
+  </div>
+
+  <h3>④ リーダーシップの問い直し（45〜55分）</h3>
+  <p>「取締役になる前の自分と、今の自分——どんなリーダーだったと思いますか？」という問いに、鈴木様は「昔は、自分が動いて引っ張るタイプだった。今は、うまく動かすことが仕事だと思っている」と答えました。</p>
+
+  <p>「どちらが自分らしいと感じますか？」という問いに、「……両方必要だと思うけど、引っ張るほうが、たぶん自分の本来の姿に近い。今はそれを封印している感じがある。取締役になってから。」という言葉が出てきました。</p>
+
+  <div class="callout-teal" style="font-size:14.5px; font-weight:500; font-style:italic; color:#1A5F6A">
+    「封印していた、という言葉が自分でも意外だった。でもたぶん、そういうことなんだと思う。」
+  </div>
+
+  <h3>⑤ クロージング（55〜60分）</h3>
+  <p>「今日の1時間を一言で表すと？」という問いに、「……発見、かな。自分でわかっていなかったことが、言葉にしてみてわかった」と答えました。最後に「次の3ヶ月で、どんな自分でいたいですか？」と問うと、少し笑いながら「封印を解いている自分、かな」と答えました。</p>
+
+  <hr class="doc-divider">
+
+  <h2>気づきと持ち帰るもの</h2>
+
+  <ul class="doc-list">
+    <li>「橋渡し」の役割に徹するうちに、「自分の判断」を後回しにする習慣が身についていた</li>
+    <li>「本当は」という言葉が4回出てきた——それぞれが「言えていないこと」への気づきだった</li>
+    <li>社長にも部下にも言えない本音の「置き場所」がなかったことに気づいた</li>
+    <li>取締役就任以降、「引っ張るリーダーシップ」を封印していた可能性がある</li>
+    <li>ヨガ後の「軽さ」の中にいると、自分の本音が出やすいと気づいた</li>
+  </ul>
+
+  <div class="callout-yellow">
+    <strong>田中コーチメモ：</strong>「本当は」という言葉が自然に繰り返された点が印象的でした。鈴木様の中に「言いたいこと」は明確にある——ただ「場所」がなかっただけかもしれません。次回は「本当はどうしたいか」をテーマに深掘りしつつ、「封印しているリーダーシップ」がどこから来たのかを一緒に探ってみたいと思います。
+  </div>
+
+  <hr class="doc-divider">
+
+  <h2>コーチからの問い（セッション中に投げかけた問い）</h2>
+
+  <ul class="doc-list">
+    <li>「調整と判断、どう違うと思いますか？」</li>
+    <li>「『本当は』という言葉が出てきましたが——言えていない理由は何だと思いますか？」</li>
+    <li>「取締役になる前の自分と、今の自分——どんなリーダーだったと思いますか？」</li>
+    <li>「どちらのリーダーシップが、自分らしいと感じますか？」</li>
+    <li>「3ヶ月後、どんな自分でいたいですか？」</li>
+  </ul>
+
+  <hr class="doc-divider">
+
+  <div class="next-box">
+    <div class="next-box-title">🗓 次回（Session 2）に向けたホームワーク</div>
+    <div class="next-action">
+      <div class="next-action-num">1</div>
+      <div>「本当はこうしたい」と思った瞬間を1週間メモする（言えた/言えなかったも記録）</div>
+    </div>
+    <div class="next-action">
+      <div class="next-action-num">2</div>
+      <div>「取締役になる前に得意だったこと」を3つ書き出してみる</div>
+    </div>
+    <div class="next-action">
+      <div class="next-action-num">3</div>
+      <div>週次コンディションアンケートに回答する（毎週金曜18時に届きます）</div>
+    </div>
+    <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(61,184,184,0.2); font-size:11.5px; color:#9aa0a6">
+      📅 次回予定：2026年11月7日（金）/ 担当：田中コーチ
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    本議事録はSyncZone COREシステムにより作成されました。内容の修正・追記は担当コーチまでご連絡ください。<br>
+    閲覧権限：鈴木健一様 / 田中コーチ / SyncZone運営　※第三者への共有不可（社長を含む）
+  </div>
+</div>
+
+</body>
+</html>
