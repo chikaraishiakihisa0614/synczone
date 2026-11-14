@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 中村あゆみさま｜SyncZone CORE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: ui-sans-serif, -apple-system, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: #fff;
+    color: #37352f;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cover {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #2D3A5F 0%, #1A5F6A 55%, #3D7A6A 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 70%, rgba(255,255,255,0.07) 0%, transparent 40%),
+      radial-gradient(circle at 78% 30%, rgba(245,200,66,0.14) 0%, transparent 40%);
+  }
+  .cover-text {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  .page-body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 80px 80px;
+  }
+
+  .page-icon { font-size: 52px; margin-bottom: 8px; margin-top: -36px; position: relative; z-index: 2; }
+  .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #37352f;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+
+  .props { margin-bottom: 24px; }
+  .prop-row {
+    display: flex;
+    align-items: flex-start;
+    min-height: 30px;
+    padding: 2px 0;
+    border-radius: 4px;
+  }
+  .prop-row:hover { background: rgba(55,53,47,0.04); }
+  .prop-key {
+    width: 160px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: rgba(55,53,47,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+  }
+  .prop-val {
+    flex: 1;
+    font-size: 13px;
+    color: #37352f;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .badge-red { background: #ffe0e0; color: #c0392b; }
+  .badge-teal { background: #d4f5f5; color: #1A5F6A; }
+  .badge-green { background: #dbf5e6; color: #1e7d4d; }
+  .badge-yellow { background: #fef9c3; color: #854d0e; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-pink { background: #fce7f3; color: #9d174d; }
+  .badge-gray { background: #f1f0ef; color: #57534e; }
+
+  .show-more {
+    font-size: 12px;
+    color: rgba(55,53,47,0.4);
+    cursor: pointer;
+    padding: 2px 6px;
+    margin-top: 2px;
+  }
+
+  .callout {
+    background: #f0faf9;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid rgba(61,184,184,0.2);
+  }
+  .callout-icon { font-size: 18px; flex-shrink: 0; }
+  .callout-content { font-size: 13px; color: #37352f; line-height: 1.6; }
+  .callout-title { font-weight: 700; margin-bottom: 2px; color: #1A5F6A; }
+
+  .db-section { margin-bottom: 32px; }
+  .db-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .db-icon { font-size: 16px; }
+  .db-title { font-size: 15px; font-weight: 600; color: #37352f; }
+  .db-subtitle { font-size: 11px; color: rgba(55,53,47,0.4); margin-left: 2px; }
+  .db-actions { margin-left: auto; display: flex; gap: 4px; }
+  .db-btn {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(55,53,47,0.16);
+    background: white;
+    color: rgba(55,53,47,0.6);
+    cursor: pointer;
+  }
+  .db-btn-primary { background: rgba(55,53,47,0.06); font-weight: 600; color: #37352f; }
+
+  .db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 1px solid rgba(55,53,47,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .db-table th {
+    background: #f7f6f3;
+    padding: 6px 10px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(55,53,47,0.5);
+    border-bottom: 1px solid rgba(55,53,47,0.12);
+    border-right: 1px solid rgba(55,53,47,0.08);
+    white-space: nowrap;
+  }
+  .db-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(55,53,47,0.07);
+    border-right: 1px solid rgba(55,53,47,0.06);
+    vertical-align: middle;
+  }
+  .db-table tr:last-child td { border-bottom: none; }
+  .db-table tr:hover td { background: rgba(55,53,47,0.03); }
+
+  .row-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: #37352f;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .row-title:hover { text-decoration: underline; color: #1A5F6A; }
+  .row-icon { font-size: 14px; }
+
+  .date-cell { color: rgba(55,53,47,0.5); font-size: 12px; }
+  .score-cell { text-align: center; font-weight: 600; }
+  .score-hi { color: #1e7d4d; }
+  .score-mid { color: #d97706; }
+  .score-lo { color: #c0392b; }
+  .text-muted {
+    color: rgba(55,53,47,0.45);
+    font-size: 12px;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .add-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: rgba(55,53,47,0.4);
+    cursor: pointer;
+    border-top: 1px solid rgba(55,53,47,0.07);
+  }
+  .add-row:hover { background: rgba(55,53,47,0.04); color: rgba(55,53,47,0.7); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(55,53,47,0.09);
+    margin: 20px 0;
+  }
+
+  .audio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #1A5F6A;
+    background: #e8f7f7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  .audio-link:hover { background: #d0f0f0; }
+
+  .footer-note {
+    font-size: 11.5px;
+    color: rgba(55,53,47,0.4);
+    line-height: 1.7;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(55,53,47,0.09);
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-pattern"></div>
+  <div class="cover-text">SyncZone CORE</div>
+</div>
+
+<div class="page-body">
+  <div class="page-icon">🌿</div>
+  <div class="page-title">中村あゆみさま</div>
+
+  <div class="props">
+    <div class="prop-row">
+      <div class="prop-key">⚡ ステータス</div>
+      <div class="prop-val"><span class="badge badge-green">完了</span></div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">🧑‍💼 担当コーチ</div>
+      <div class="prop-val"><span class="badge badge-teal">田中コーチ</span></div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">📅 開始日</div>
+      <div class="prop-val">2026年7月4日</div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">🎯 参加の背景</div>
+      <div class="prop-val" style="max-width:480px; white-space:normal; font-size:12.5px; color:rgba(55,53,47,0.75)">ブランドを語る仕事なのに、自分自身のことを語る言葉が出てこなくなっていた</div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">🌱 目指している状態</div>
+      <div class="prop-val" style="max-width:480px; white-space:normal; font-size:12.5px; color:rgba(55,53,47,0.75)">「外に見せる顔」と「内側にある声」を一致させていく。自分の言葉で話せるリーダーになる</div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">🏷 タグ</div>
+      <div class="prop-val">
+        <span class="badge badge-pink">取締役</span>
+        <span class="badge badge-gray">マーケティング本部長</span>
+      </div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-key">🔒 閲覧権限</div>
+      <div class="prop-val"><span class="badge badge-yellow">本人 ・ 田中コーチ ・ 運営</span></div>
+    </div>
+    <div class="show-more">＋ さらに4個のプロパティ</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🌿</div>
+    <div class="callout-content">
+      <div class="callout-title">SyncZone COREへようこそ！</div>
+      ここはあなた専用のページです。いつでも振り返りにご活用ください。<br>
+      <span style="font-size:11.5px; color:rgba(55,53,47,0.5);">閲覧者：本人・担当コーチ・運営のみ。社長を含む第三者への共有はありません。</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="db-section">
+    <div class="db-header">
+      <span class="db-icon">📈</span>
+      <span class="db-title">セッション履歴</span>
+      <span class="db-subtitle">セッション DB</span>
+      <div class="db-actions">
+        <button class="db-btn db-btn-primary">▤ テーブル</button>
+        <button class="db-btn">＋ 新規</button>
+      </div>
+    </div>
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th style="width:210px">Av セッション名</th>
+          <th>日数</th>
+          <th>担当コーチ</th>
+          <th>印象に残った言葉</th>
+          <th>繰り返したワード</th>
+          <th>音声</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/07/04 — 初回</a></td>
+          <td class="date-cell">1</td>
+          <td><span class="badge badge-teal" style="font-size:11px">田中コーチ</span></td>
+          <td class="text-muted">「誰かのために発信し続けて、自分が何を言いたいか分からなくなっていた」</td>
+          <td class="text-muted">伝える、ブランド、なんか</td>
+          <td><a href="#" class="audio-link">🎙 再生</a></td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/08/01 — 2回目</a></td>
+          <td class="date-cell">2</td>
+          <td><span class="badge badge-teal" style="font-size:11px">田中コーチ</span></td>
+          <td class="text-muted">「比べることをやめた瞬間、少し楽になった」</td>
+          <td class="text-muted">比べる、本当の、疲れた</td>
+          <td><a href="#" class="audio-link">🎙 再生</a></td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/09/05 — 3回目</a></td>
+          <td class="date-cell">3</td>
+          <td><span class="badge badge-teal" style="font-size:11px">田中コーチ</span></td>
+          <td class="text-muted">「自分の声で話せるようになってきた気がする」</td>
+          <td class="text-muted">自分らしい、選ぶ、前より</td>
+          <td><a href="#" class="audio-link">🎙 再生</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="add-row">＋ 新規</div>
+  </div>
+
+  <div class="db-section">
+    <div class="db-header">
+      <span class="db-icon">📊</span>
+      <span class="db-title">コンディションの軌跡</span>
+      <span class="db-subtitle">Weekly DB</span>
+      <div class="db-actions">
+        <button class="db-btn db-btn-primary">▤ テーブル</button>
+        <button class="db-btn">＋ 新規</button>
+      </div>
+    </div>
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th style="width:200px">Av Weekly</th>
+          <th>日数</th>
+          <th>メンタル</th>
+          <th>身体的かんじ</th>
+          <th>仕事の充実度</th>
+          <th>仕事の負荷</th>
+          <th>ひとこと</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📝</span>2026/09/05 週末</a></td>
+          <td class="date-cell">10</td>
+          <td class="score-cell score-hi">9</td>
+          <td class="score-cell score-hi">8</td>
+          <td class="score-cell score-hi">9</td>
+          <td class="score-cell score-mid">4</td>
+          <td class="text-muted">S3後、なんか軽くなった感じがある</td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📝</span>2026/08/15 週末</a></td>
+          <td class="date-cell">10</td>
+          <td class="score-cell score-hi">8</td>
+          <td class="score-cell score-mid">7</td>
+          <td class="score-cell score-mid">7</td>
+          <td class="score-cell score-mid">5</td>
+          <td class="text-muted">比べる癖に気づいてから、少し変わった</td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📝</span>2026/07/18 週末</a></td>
+          <td class="date-cell">10</td>
+          <td class="score-cell score-mid">6</td>
+          <td class="score-cell score-mid">6</td>
+          <td class="score-cell score-mid">6</td>
+          <td class="score-cell score-hi">8</td>
+          <td class="text-muted">忙しい。でも初回セッション後、少し整理できた</td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📝</span>2026/07/04 週末</a></td>
+          <td class="date-cell">1</td>
+          <td class="score-cell score-mid">5</td>
+          <td class="score-cell score-mid">6</td>
+          <td class="score-cell score-mid">5</td>
+          <td class="score-cell score-hi">8</td>
+          <td class="text-muted">サウナ後、頭が静かになった。久しぶりの感覚</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="add-row">＋ 新規</div>
+  </div>
+
+  <div class="db-section">
+    <div class="db-header">
+      <span class="db-icon">💌</span>
+      <span class="db-title">未来の自分へのメッセージ</span>
+      <span class="db-subtitle">セッション DB</span>
+      <div class="db-actions">
+        <button class="db-btn db-btn-primary">▤ テーブル</button>
+        <button class="db-btn">＋ 新規</button>
+      </div>
+    </div>
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th style="width:200px">Av セッション</th>
+          <th>未来の自分への一言</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/09/05 — 3回目</a></td>
+          <td style="font-size:13px; color:rgba(55,53,47,0.7)">「自分の声で話せている。それで十分だと、今は思える」</td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/08/01 — 2回目</a></td>
+          <td style="font-size:13px; color:rgba(55,53,47,0.7)">「比べなくても、自分はちゃんとここにいた」</td>
+        </tr>
+        <tr>
+          <td><a class="row-title" href="#"><span class="row-icon">📄</span>2026/07/04 — 初回</a></td>
+          <td style="font-size:13px; color:rgba(55,53,47,0.7)">「言葉を持てていなかった自分を、責めなくて良かった」</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="add-row">＋ 新規</div>
+  </div>
+
+  <div class="footer-note">
+    🔒 このページの閲覧者は <strong>本人（中村あゆみ様）・担当コーチ（田中コーチ）・SyncZone運営</strong> のみです。<br>
+    社長を含む第三者（他の参加者・経営陣）には公開されません。セッション内容・発話データはすべて本人の資産として保管されます。
+  </div>
+</div>
+
+</body>
+</html>
