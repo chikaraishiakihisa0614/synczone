@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SyncZone｜園田さんへのご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#252219; --ink2:#2e2922; --sand:#f5f0e8; --sand2:#ede7d9; --sand3:#e0d9cc;
+    --steam:#f9f6f0; --mist:#eee9df; --stone:#c8c2b4; --stone-d:#a09888;
+    --earth:#7a7060; --earth-l:#9a9080; --water:#8a9e9a; --water-l:#b0c4c0; --water-p:#dce9e6;
+    --gold:#b98a3e;
+    --serif:'Shippori Mincho',serif; --serif-en:'EB Garamond',serif; --sans:'Noto Sans JP',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--sand);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  .top{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0 14px;border-bottom:0.5px solid var(--sand3)}
+  .logo{font-family:var(--serif);font-size:16px;letter-spacing:.12em}
+  .logo small{font-family:var(--serif-en);font-style:italic;font-size:11px;color:var(--earth-l);letter-spacing:.1em;margin-left:8px}
+  .doc{font-family:var(--serif-en);font-style:italic;font-size:11px;color:var(--water);letter-spacing:.12em}
+  .kicker{font-family:var(--serif-en);font-style:italic;letter-spacing:.2em;color:var(--water);font-size:11.5px;margin:30px 0 10px}
+  h1{font-family:var(--serif);font-size:clamp(22px,5.5vw,28px);font-weight:500;line-height:1.5;margin-bottom:16px}
+  .intro{font-size:14px;font-weight:300;color:var(--ink2);line-height:2.05;margin-bottom:26px}
+  .intro strong{font-weight:500;color:var(--ink)}
+  .thank{background:var(--steam);border:0.5px solid var(--sand3);border-left:3px solid var(--gold);border-radius:2px;padding:20px 20px;margin-bottom:30px}
+  .thank p{font-size:13.5px;font-weight:300;color:var(--ink2);line-height:2.1}
+  .thank p + p{margin-top:10px}
+  .thank strong{font-weight:500;color:var(--ink)}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px}
+  .why div{background:var(--steam);border:0.5px solid var(--sand3);border-top:2px solid var(--water-l);padding:15px 15px}
+  .why b{display:block;font-family:var(--serif);font-size:14px;font-weight:500;margin-bottom:6px}
+  .why p{font-size:12px;font-weight:300;color:var(--earth);line-height:1.85}
+  .sec-h{font-family:var(--serif);font-size:16px;font-weight:500;margin:8px 0 14px;display:flex;align-items:center;gap:10px}
+  .sec-h::before{content:'';width:16px;height:0.5px;background:var(--water)}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+  th,td{padding:12px 10px;text-align:left;border-bottom:0.5px solid var(--sand3);white-space:nowrap}
+  thead th{font-size:11px;letter-spacing:.05em;color:var(--water);font-weight:500;border-bottom:1px solid var(--stone)}
+  td.total{font-family:var(--serif);font-size:16px}
+  td.per{font-family:var(--serif);font-size:14px;color:var(--gold)}
+  td.small{font-size:12px;color:var(--earth)}
+  td.old{font-size:12px;color:var(--stone-d);text-decoration:line-through}
+  tr.star td{background:var(--water-p)}
+  tr.special td{background:#f0f7f0;border-bottom:0.5px solid #c8ddd8}
+  .badge{display:inline-block;font-size:10px;line-height:1.6;background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .badge-sp{display:inline-block;font-size:10px;line-height:1.6;background:var(--water);color:#fff;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .tag{display:block;font-size:10.5px;line-height:1.5;color:var(--water);letter-spacing:.04em;margin-top:2px}
+  .tnote{font-size:11.5px;color:var(--stone-d);margin-top:10px;line-height:1.8}
+  .flow{margin-top:14px;padding:13px 16px;background:var(--steam);border:0.5px solid var(--sand3);border-left:2px solid var(--gold);border-radius:2px;font-size:12.5px;color:var(--earth);line-height:1.95}
+  .flow b{font-family:var(--serif);font-size:13.5px;color:var(--ink);font-weight:500}
+  .partner{background:var(--steam);border:0.5px solid var(--sand3);border-top:2px solid var(--water);border-radius:2px;padding:16px 18px;margin-top:14px}
+  .partner b{font-family:var(--serif);font-size:14px;font-weight:500;display:block;margin-bottom:8px}
+  .partner ul{list-style:none;font-size:12.5px;color:var(--earth);font-weight:300;line-height:1.9}
+  .partner li{padding-left:14px;position:relative;margin-bottom:3px}
+  .partner li::before{content:'';position:absolute;left:0;top:12px;width:6px;height:0.5px;background:var(--water)}
+  .partner li em{font-style:normal;color:var(--ink);font-weight:400}
+  .ref{background:var(--steam);border:0.5px solid var(--sand3);border-left:2px solid var(--water-l);border-radius:2px;padding:14px 16px;margin-top:14px;font-size:12px;color:var(--earth);line-height:1.9}
+  .ref b{color:var(--ink);font-weight:500}
+  .ref .src{color:var(--stone-d);font-size:11px}
+  .sauna{background:var(--water-p);border-radius:2px;padding:18px 18px;margin:22px 0}
+  .sauna b{font-size:13.5px}
+  .sauna .q{font-family:var(--serif);font-size:14px;color:var(--ink);margin-top:6px;display:block;line-height:1.8}
+  .sauna .steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--earth)}
+  .sauna .steps span{background:var(--steam);border:0.5px solid var(--sand3);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .sauna .steps i{font-style:normal;color:var(--water);font-size:11px}
+  .sauna .sub{font-size:12px;color:var(--earth);font-weight:300;margin-top:10px;display:block}
+  .cta{margin:24px 0 12px;background:var(--ink2);color:var(--sand);padding:24px 24px;border-radius:3px}
+  .cta p{font-size:13.5px;font-weight:300;color:rgba(245,240,232,.9);line-height:2.05}
+  .cta strong{color:var(--water-l);font-weight:500}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--stone-d);border-top:0.5px solid var(--sand3);padding:20px 0 44px;margin-top:20px;letter-spacing:.03em}
+  .expiry{display:inline-block;font-size:11px;color:var(--water);border:0.5px solid var(--water-l);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  @media(max-width:560px){
+    .why{grid-template-columns:1fr}
+    .sauna .steps{flex-direction:column;align-items:flex-start;gap:6px}
+    .sauna .steps i{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">SyncZone <small>for executives</small></div>
+    <div class="doc">Special Offer</div>
+  </div>
+
+  <div class="kicker">園田さんへのご提案 ／ Sauna × Coaching</div>
+  <h1>必要な時に、また来る。</h1>
+
+  <div class="thank">
+    <p>園田さん、3回のセッションにお付き合いいただき、ありがとうございました。</p>
+    <p>「今この瞬間を楽しもう」という哲学を、ご自身の言葉で言語化されていく過程は、私たちにとっても大切な時間でした。</p>
+    <p>テストユーザーとして最初から一緒に歩んでいただいたことへの感謝を込めて、<strong>続けていただく方向でご検討いただける場合は、特別なプランをご用意しました。</strong></p>
+  </div>
+
+  <div class="why">
+    <div><b>ご自身のペースで</b><p>定額・継続契約の縛りなし。困った時の"駆け込み寺"として、使いたい時に予約。</p></div>
+    <div><b>まとめてお得</b><p>まとめるほど1回あたりが下がる。有効期限内なら好きなペースで消化。</p></div>
+    <div><b>サウナ補助つき</b><p>毎回1,500円を返金。ととのえてから、話す。</p></div>
+  </div>
+
+  <div class="sec-h">セッションパス（1回45〜60分・オンライン／税別）</div>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>プラン</th><th>総額</th><th>1回あたり</th><th>有効期限</th></tr></thead>
+    <tbody>
+      <tr><td>単発</td><td class="total">¥38,000</td><td class="per">¥38,000</td><td class="small">3ヶ月</td></tr>
+      <tr class="special">
+        <td>3回パス<span class="badge-sp">Special</span><span class="tag">テストユーザー特別価格</span></td>
+        <td class="total">¥75,000</td>
+        <td class="per">¥25,000<br><span class="old" style="font-size:11px">通常 ¥33,000</span></td>
+        <td class="small">12ヶ月<br>※開始日から</td>
+      </tr>
+      <tr><td>10回パス<span class="tag">年間パートナー</span></td><td class="total">¥280,000</td><td class="per">¥28,000</td><td class="small">18ヶ月</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tnote">※ 3回パスは園田さんへの特別価格です（通常¥99,000→¥75,000、約24%OFF）。ご本人利用・法人領収書の発行に対応します。</div>
+
+  <div class="flow">
+    <b>有効期限は、最初のセッション開始日から12ヶ月。</b><br>
+    月に1回のペースでも、必要な時にまとめてでも。ご自身のリズムに合わせて、自由に消化していただけます。
+  </div>
+
+  <div class="partner">
+    <b>3回パスに含まれること。</b>
+    <ul>
+      <li><em>サウナ補助、毎回1,500円。</em>好きな施設でととのえて、領収書をLINEで送るだけ。</li>
+      <li><em>振り返りのご連絡を、3回終了後にお送りします。</em>対話の中で、ご自身の論点がどう変わってきたかを、1枚に整理して。</li>
+    </ul>
+  </div>
+
+  <div class="ref"><b>【園田さんへの特別価格】</b>　通常の3回パスは¥99,000（¥33,000/回）ですが、テストユーザーとして最初から一緒に歩んでいただいた感謝を込めて、¥75,000（¥25,000/回）でご提供します。</div>
+
+  <div class="sauna">
+    <b>全プランに、毎回サウナ補助 1,500円。</b>
+    <span class="q">「サウナは、好きな場所へ自由に。費用は一部、弊社が持ちます。」</span>
+    <div class="steps">
+      <span>① 好きな施設でととのえる</span><i>→</i><span>② 領収書をLINEで送る</span><i>→</i><span>③ PayPayで1,500円返金</span>
+    </div>
+    <span class="sub">※ 回数の上限はありません。セッションのたび、毎回ご利用いただけます。</span>
+  </div>
+
+  <div class="cta">
+    <p>ご検討・ご質問は、すでにご登録いただいている<strong>LINE</strong>のトーク画面から、そのままご連絡ください。<br>日程・お支払い方法など、随時ご相談させていただきます。</p>
+  </div>
+
+  <div class="foot">
+    <span>SyncZone ／ Glimpse合同会社</span>
+    <span>Sauna × Coaching for Executives</span>
+  </div>
+
+</div>
+</body>
+</html>
